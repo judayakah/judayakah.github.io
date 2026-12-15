@@ -8,4 +8,7 @@
   <url><loc>https://judayakah.github.io/errors/kubernetes-pod-pending-insufficient-nvidia-com-gpu/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://judayakah.github.io/errors/nccl-hang-four-signatures/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://judayakah.github.io/errors/rtx-5090-egpu-bar0-cannot-assign/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://judayakah.github.io/errors/failed-to-initialize-nvml-unknown-error/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://judayakah.github.io/errors/cuda-error-illegal-memory-access-was-encountered/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://judayakah.github.io/errors/vllm-cuda-out-of-memory-kv-cache/</loc><lastmod>2026-12-15</lastmod></url>
 </urlset>

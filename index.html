@@ -30,6 +30,9 @@
 <li><a href="/errors/rtx-5090-egpu-bar0-cannot-assign/">RTX 5090 eGPU: BAR 0 can't assign, no space (NVRM: BAR0 is 0M)</a><span class="blurb">64 MiB of address space below 4 GiB that the port does not have.</span></li>
 <li><a href="/errors/kubernetes-pod-pending-insufficient-nvidia-com-gpu/">Pod stuck Pending: 0/6 nodes are available: 6 Insufficient nvidia.com/gpu</a><span class="blurb">The cluster has GPUs and the scheduler cannot see them.</span></li>
 <li><a href="/errors/fp16-ulp/">fp16 ULP: why 1.0 + 0.0004 is still 1.0, and what that does to a loss curve</a><span class="blurb">Half precision has about three decimal digits, and that explains the flat loss curve.</span></li>
+<li><a href="/errors/failed-to-initialize-nvml-unknown-error/">Failed to initialize NVML: Unknown Error in a container: the GPU was detached, not broken</a><span class="blurb">The host lists every card and the container sees none.</span></li>
+<li><a href="/errors/cuda-error-illegal-memory-access-was-encountered/">CUDA error: an illegal memory access was encountered: the traceback line is not where the bug is</a><span class="blurb">The report is late and sticky. Make the first fault report itself.</span></li>
+<li><a href="/errors/vllm-cuda-out-of-memory-kv-cache/">vLLM CUDA out of memory: the KV cache arithmetic to do before you change a flag</a><span class="blurb">The startup refusal is arithmetic, and you can do it before launching.</span></li>
 </ul>
 </article>
 </main>

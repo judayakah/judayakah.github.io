@@ -40,6 +40,18 @@
 <ul class="index">
 <li><a href="/errors/fp16-ulp/">fp16 ULP: why 1.0 + 0.0004 is still 1.0, and what that does to a loss curve</a><span class="blurb">Half precision has about three decimal digits, and that explains the flat loss curve.</span></li>
 </ul>
+<h2>Driver and container</h2>
+<ul class="index">
+<li><a href="/errors/failed-to-initialize-nvml-unknown-error/">Failed to initialize NVML: Unknown Error in a container: the GPU was detached, not broken</a><span class="blurb">The host lists every card and the container sees none.</span></li>
+</ul>
+<h2>CUDA runtime</h2>
+<ul class="index">
+<li><a href="/errors/cuda-error-illegal-memory-access-was-encountered/">CUDA error: an illegal memory access was encountered: the traceback line is not where the bug is</a><span class="blurb">The report is late and sticky. Make the first fault report itself.</span></li>
+</ul>
+<h2>Serving and inference</h2>
+<ul class="index">
+<li><a href="/errors/vllm-cuda-out-of-memory-kv-cache/">vLLM CUDA out of memory: the KV cache arithmetic to do before you change a flag</a><span class="blurb">The startup refusal is arithmetic, and you can do it before launching.</span></li>
+</ul>
 <p class="note">More notes go up as the same problems come back. Nothing here is sponsored, and no page carries a tracker.</p>
 </article>
 </main>
