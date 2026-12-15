@@ -27,7 +27,9 @@
 <ul class="index">
 <li><a href="/errors/nccl-hang-four-signatures/">NCCL hang: the four signatures and what each one means</a><span class="blurb">Four different failures, four different places to look.</span></li>
 <li><a href="/errors/connectx-6-dx-dcqcn-rpg-byte-reset/">ConnectX-6 Dx: DCQCN rpg_byte_reset has no effect</a><span class="blurb">The byte counter does nothing and only the timer raises the rate.</span></li>
-</ul>
+
+<li><a href="/errors/vllm-enginecore-failed-to-start/">vLLM: EngineCore failed to start</a> &mdash; Engine core exited unexpectedly or failed to start: the real error is in the child process, and five checks find it.</li>
+<li><a href="/errors/triton-int32-pointer-offset-overflow/">Triton int32 pointer offset overflow</a> &mdash; A wrapped 32-bit offset looks exactly like an out-of-bounds. One int64 check tells them apart.</li></ul>
 <h2>PCIe and eGPU</h2>
 <ul class="index">
 <li><a href="/errors/rtx-5090-egpu-bar0-cannot-assign/">RTX 5090 eGPU: BAR 0 can't assign, no space (NVRM: BAR0 is 0M)</a><span class="blurb">64 MiB of address space below 4 GiB that the port does not have.</span></li>
