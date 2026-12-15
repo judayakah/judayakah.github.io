@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://judayakah.github.io/sitemap.xml
