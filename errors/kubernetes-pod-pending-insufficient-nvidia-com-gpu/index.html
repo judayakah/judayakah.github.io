@@ -27,6 +27,11 @@
 <article>
 <h1>Pod stuck Pending: 0/6 nodes are available: 6 Insufficient nvidia.com/gpu</h1>
 <p><code>kubectl get pods</code> shows your training pod in <code>Pending</code>, and <code>kubectl describe pod</code> ends with:</p>
+<aside class="triage">
+<p><strong>Free triage script.</strong> One command, read-only, no sudo: it collects the driver, device, Xid, shared-memory and PCIe evidence and prints the cause the evidence supports.</p>
+<p><a class="btn" href="/tools/judaya-triage.sh" download>Download judaya-triage.sh</a> <span class="fine">&middot; <a href="/tools/">what it checks</a> &middot; MIT, nothing uploaded</span></p>
+</aside>
+
 <pre><code>0/6 nodes are available: 6 Insufficient nvidia.com/gpu. preemption: not eligible due to preemptionPolicy=Never.</code></pre>
 <p>You can SSH to <code>gpu-node-01</code> and <code>nvidia-smi</code> lists all eight cards. Nothing is broken on the hardware. The scheduler simply does not believe the cluster has a GPU it can give you, and that belief comes from the node's advertised resources, not from the cards.</p>
 <p>Work down this tree in order. Each step either ends the problem or tells you which branch you are on.</p>

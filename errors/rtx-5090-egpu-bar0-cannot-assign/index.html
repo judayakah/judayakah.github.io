@@ -27,6 +27,11 @@
 <article>
 <h1>RTX 5090 eGPU: BAR 0 can't assign, no space (NVRM: BAR0 is 0M)</h1>
 <p>An RTX 5090 in a Thunderbolt or USB4 dock is detected, the PCIe link trains, and BAR0 still cannot be assigned, so the driver cannot use the card. The kernel log carries the whole story in five lines:</p>
+<aside class="triage">
+<p><strong>Free triage script.</strong> One command, read-only, no sudo: it collects the driver, device, Xid, shared-memory and PCIe evidence and prints the cause the evidence supports.</p>
+<p><a class="btn" href="/tools/judaya-triage.sh" download>Download judaya-triage.sh</a> <span class="fine">&middot; <a href="/tools/">what it checks</a> &middot; MIT, nothing uploaded</span></p>
+</aside>
+
 <pre><code>pci 000b:03:00.0: BAR 0 [mem 0x00000000-0x03ffffff]
 pci 000b:03:00.0: BAR 0 [mem size 0x04000000]: can't assign; no space
 pci 000b:03:00.0: BAR 1 [mem 0x2100000000-0x210fffffff 64bit pref]: assigned

@@ -29,6 +29,11 @@
 <pre><code>RuntimeError: CUDA error: an illegal memory access was encountered
 Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.</code></pre>
 <p>The traceback points at a line in your training loop, or at a <code>loss.item()</code>, or at the next optimizer step. That line is almost never where the bad access happened. Two properties of CUDA combine to make this message unhelpful, and both are worth knowing before you start reading your own code.</p>
+<aside class="triage">
+<p><strong>Free triage script.</strong> One command, read-only, no sudo: it collects the driver, device, Xid, shared-memory and PCIe evidence and prints the cause the evidence supports.</p>
+<p><a class="btn" href="/tools/judaya-triage.sh" download>Download judaya-triage.sh</a> <span class="fine">&middot; <a href="/tools/">what it checks</a> &middot; MIT, nothing uploaded</span></p>
+</aside>
+
 <h2>Why the report is late</h2>
 <p><strong>Kernel launches are asynchronous.</strong> A launch returns as soon as it is queued. The host moves on, the GPU works through the queue behind it, and an error inside a kernel surfaces at the next point where the host and the device have to agree on state: a copy to CPU, a synchronize, a print, or the next allocation. That can be hundreds of operations after the faulting kernel. PyTorch's own documentation says this directly: with asynchronous execution, the error is not reported until after the operation has actually run, so the stack trace does not show where it was requested.</p>
 <p><strong>The context is poisoned after the first fault.</strong> Once a kernel touches memory it does not own, the CUDA context is no longer trustworthy. Every later CUDA call in that process returns the same error, including calls that have nothing to do with the bug. This is why retrying with a different input in the same process still fails: the error you are reading may be the tenth report of one fault, and the process has to be restarted for a clean run.</p>

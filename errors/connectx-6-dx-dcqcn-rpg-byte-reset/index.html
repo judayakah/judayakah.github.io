@@ -27,6 +27,10 @@
 <article>
 <h1>ConnectX-6 Dx: DCQCN rpg_byte_reset has no effect</h1>
 <p><code>rpg_byte_reset</code> has no effect on a ConnectX-6 Dx running DCQCN: you set the byte counter that is supposed to raise the sender's rate, and nothing changes. After a congestion notification the rate climbs only when the <code>rpg_time_reset</code> timer expires. The counter reads back what you set, every congestion-control implementation the firmware offers behaves the same way, and the documentation says the byte counter should trigger an increase.</p>
+<aside class="triage">
+<p><strong>Free triage script.</strong> One command, read-only, no sudo: it collects the driver, device, Xid, shared-memory and PCIe evidence and prints the cause the evidence supports.</p>
+<p><a class="btn" href="/tools/judaya-triage.sh" download>Download judaya-triage.sh</a> <span class="fine">&middot; <a href="/tools/">what it checks</a> &middot; MIT, nothing uploaded</span></p>
+</aside>
 <p>Two things can produce exactly that behaviour, and they have opposite fixes. One is that the fabric is congested and the counter is being reset before it can fire. The other is that the trigger is not implemented on the path you are using. Find out which before you tune anything.</p>
 <h2>What the rate increase is supposed to do</h2>
 <p>The sending NIC is the reaction point. It raises its rate when it is not being told to slow down, and it has two triggers for that:</p>

@@ -27,6 +27,11 @@
 <article>
 <h1>fp16 ULP: why 1.0 + 0.0004 is still 1.0, and what that does to a loss curve</h1>
 <p>The fp16 ULP is why this is true: in <code>float16</code>, <code>1.0 + 0.0004</code> is still <code>1.0</code>.</p>
+<aside class="triage">
+<p><strong>Free triage script.</strong> One command, read-only, no sudo: it collects the driver, device, Xid, shared-memory and PCIe evidence and prints the cause the evidence supports.</p>
+<p><a class="btn" href="/tools/judaya-triage.sh" download>Download judaya-triage.sh</a> <span class="fine">&middot; <a href="/tools/">what it checks</a> &middot; MIT, nothing uploaded</span></p>
+</aside>
+
 <pre><code>&gt;&gt;&gt; import numpy as np
 &gt;&gt;&gt; np.float16(1.0) + np.float16(0.0004)
 1.0</code></pre>

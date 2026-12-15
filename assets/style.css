@@ -108,3 +108,25 @@ footer.site p { margin: 0 0 0.5rem; }
   h1 { font-size: 1.45rem; }
   body { font-size: 16.5px; }
 }
+
+/* free triage block */
+aside.triage {
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--accent);
+  background: var(--code-bg);
+  padding: 0.9rem 1.1rem;
+  margin: 1.4rem 0 1.6rem;
+}
+aside.triage p { margin: 0 0 0.6rem; }
+aside.triage p:last-child { margin-bottom: 0; }
+a.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.45rem 0.9rem;
+  border-radius: 4px;
+}
+a.btn:hover { filter: brightness(1.1); }
+.fine { font-size: 0.85rem; color: var(--ink-soft); }

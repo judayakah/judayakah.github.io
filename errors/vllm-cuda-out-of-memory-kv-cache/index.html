@@ -27,6 +27,11 @@
 <article>
 <h1>vLLM CUDA out of memory: the KV cache arithmetic to do before you change a flag</h1>
 <p>A vLLM server that will not start usually fails with a message that already contains the answer, and it is not the one people read first:</p>
+<aside class="triage">
+<p><strong>Free triage script.</strong> One command, read-only, no sudo: it collects the driver, device, Xid, shared-memory and PCIe evidence and prints the cause the evidence supports.</p>
+<p><a class="btn" href="/tools/judaya-triage.sh" download>Download judaya-triage.sh</a> <span class="fine">&middot; <a href="/tools/">what it checks</a> &middot; MIT, nothing uploaded</span></p>
+</aside>
+
 <pre><code>ValueError: To serve at least one request with the model's max seq len (131072),
 (24.0 GiB KV cache is needed, which is larger than the available KV cache memory
 (12.52 GiB). Based on the available memory, the estimated maximum model length is 68000.</code></pre>

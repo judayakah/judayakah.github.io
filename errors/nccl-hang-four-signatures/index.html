@@ -27,6 +27,11 @@
 <article>
 <h1>NCCL hang: the four signatures and what each one means</h1>
 <p>An NCCL hang looks the same from the outside: the job stops, no rank returns, and the GPU sits either at 100% or at nothing at all. It is four different failures. Each one is found in a different place, and changing an environment variable before you know which one you have is how an afternoon disappears.</p>
+<aside class="triage">
+<p><strong>Free triage script.</strong> One command, read-only, no sudo: it collects the driver, device, Xid, shared-memory and PCIe evidence and prints the cause the evidence supports.</p>
+<p><a class="btn" href="/tools/judaya-triage.sh" download>Download judaya-triage.sh</a> <span class="fine">&middot; <a href="/tools/">what it checks</a> &middot; MIT, nothing uploaded</span></p>
+</aside>
+
 <h2>Signature 1: it dies before the first collective</h2>
 <p>The job prints a few lines and stops, or a rank exits while the others wait. The log names the network, not the GPU:</p>
 <pre><code>NCCL WARN Bootstrap : no socket interface found
