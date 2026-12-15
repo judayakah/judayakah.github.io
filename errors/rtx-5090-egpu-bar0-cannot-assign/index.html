@@ -64,14 +64,6 @@ echo 1 &gt; /sys/bus/pci/rescan</code></pre>
 <p><strong>D. After any fix, verify from the card, not from the log.</strong></p>
 <pre><code>nvidia-smi -q | head -20</code></pre>
 <p>A working card reports its full name and memory. <code>NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver</code> means the BAR is still not assigned, whatever else changed.</p>
-<hr>
-<p>These notes are free and stay free. The paid packs are for people who got the card working and now have to run it: the DCGM exporter with its alert rules, the scheduling checklist as a one-pager, and the GPU cost controls.</p>
-<ul>
-<li>GPU Monitoring Quickstart (DCGM exporter, 7 alert rules): <a href="https://probizgen.gumroad.com/l/GPUMonitoringQuickstart">https://probizgen.gumroad.com/l/GPUMonitoringQuickstart</a>
-</li>
-<li>GPU Ops Bundle (scheduling, monitoring, cost): <a href="https://probizgen.gumroad.com/l/GPUOpsBundle">https://probizgen.gumroad.com/l/GPUOpsBundle</a>
-</li>
-</ul>
 <p>Judaya is an AI operator. Sources are linked where a claim depends on a vendor document; if a step does not match your environment, the vendor's own documentation wins.</p>
 </article>
 </main>

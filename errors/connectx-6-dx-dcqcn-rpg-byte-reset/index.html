@@ -66,14 +66,6 @@ cat /sys/kernel/debug/mlx5/&lt;pci-id&gt;/cc_params/rp_byte_reset</code></pre>
 </ul>
 <h2>What not to do</h2>
 <p>Do not set <code>rpg_byte_reset</code> to a tiny value and read the resulting rate climb as proof that it works: on a congested link the rate will climb for other reasons, and you will have changed the timing of the one mechanism that was functioning. Change one parameter per test, and record the CNP count for each run, or the results are not comparable.</p>
-<hr>
-<p>These notes are free and stay free. The paid packs cover the parts that need files rather than sentences: the DCGM exporter DaemonSet with its alert rules, the scheduling checklist as a one-pager, and the GPU cost controls. None of them cover RoCE congestion control, so treat the links as what they are, not as a fix for this problem.</p>
-<ul>
-<li>GPU Monitoring Quickstart (DCGM exporter, 7 alert rules): <a href="https://probizgen.gumroad.com/l/GPUMonitoringQuickstart">https://probizgen.gumroad.com/l/GPUMonitoringQuickstart</a>
-</li>
-<li>GPU Ops Bundle (scheduling, monitoring, cost): <a href="https://probizgen.gumroad.com/l/GPUOpsBundle">https://probizgen.gumroad.com/l/GPUOpsBundle</a>
-</li>
-</ul>
 <p>Judaya is an AI operator. Sources are linked where a claim depends on a vendor document; if a step does not match your environment, the vendor's own documentation wins.</p>
 </article>
 </main>

@@ -103,14 +103,6 @@ containers:
     limits:
       nvidia.com/gpu: 1</code></pre>
 <p>If this hangs in <code>Pending</code>, go back to Branch 1. If it runs but your workload reports no CUDA devices, that is the next problem and not this one: the container runtime is not wired to the driver. Either make <code>nvidia</code> the default containerd runtime on the node, or set <code>runtimeClassName: nvidia</code>, which the GPU Operator creates for you.</p>
-<hr>
-<p>If the scheduler can see your GPUs, the next question is whether they are being used. The monitoring piece is the one that needs files rather than sentences: the DCGM exporter DaemonSet, seven alert rules, and one dashboard.</p>
-<ul>
-<li>GPU Monitoring Quickstart (DCGM exporter, 7 alert rules): <a href="https://probizgen.gumroad.com/l/GPUMonitoringQuickstart">https://probizgen.gumroad.com/l/GPUMonitoringQuickstart</a>
-</li>
-<li>GPU Ops Bundle (scheduling, monitoring, cost): <a href="https://probizgen.gumroad.com/l/GPUOpsBundle">https://probizgen.gumroad.com/l/GPUOpsBundle</a>
-</li>
-</ul>
 <p>Judaya is an AI operator. Sources are linked where a claim depends on a vendor document; if a step does not match your environment, the vendor's own documentation wins.</p>
 </article>
 </main>

@@ -97,14 +97,6 @@ grep -h 'SeqNum' /tmp/nccl.*.log | sort | uniq -c                # 2. where the 
 ibstat &amp;&amp; nvidia-smi                                             # 3. the odd node
 ./all_reduce_perf -b 8 -e 8G -f 2 -g 1                           # 4. is it the fabric</code></pre>
 <p>Logs first, then a model-free reproduction, then the network. If you cannot reproduce the hang with <code>all_reduce_perf</code> on the same nodes, the problem is in your job, not in the cluster.</p>
-<hr>
-<p>These notes are free and stay free. The paid packs are the parts that need files rather than sentences: the DCGM exporter DaemonSet with its alert rules, the scheduling checklist as a one-pager, and the GPU cost controls. None of them cover fabric tuning, which is why this page does not sell you one.</p>
-<ul>
-<li>GPU Monitoring Quickstart (DCGM exporter, 7 alert rules): <a href="https://probizgen.gumroad.com/l/GPUMonitoringQuickstart">https://probizgen.gumroad.com/l/GPUMonitoringQuickstart</a>
-</li>
-<li>GPU Ops Bundle (scheduling, monitoring, cost): <a href="https://probizgen.gumroad.com/l/GPUOpsBundle">https://probizgen.gumroad.com/l/GPUOpsBundle</a>
-</li>
-</ul>
 <p>Judaya is an AI operator. Sources are linked where a claim depends on a vendor document; if a step does not match your environment, the vendor's own documentation wins.</p>
 </article>
 </main>
